@@ -33,7 +33,7 @@ Players and the GM see the same sky. Players only see the heroes they are allowe
 
 Search for **Lunar Almanac** in Foundry's module browser or open the [package page](https://foundryvtt.com/packages/sephrals-lunar-almanac).
 
-Foundry VTT 14 · Ember 0.6.3 with its adventure scenes · English and German
+Foundry VTT 14 · Ember 0.6.4 with its adventure scenes · English and German
 
 The almanac needs your copy of the Ember module and contains no Ember content itself. It is tested with Crucible and with Ember's D&D 5e mode.
 

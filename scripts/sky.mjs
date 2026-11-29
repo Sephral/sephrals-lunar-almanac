@@ -22,7 +22,9 @@ const UNBOUND_FALLBACK = ["heart", "abyss"];
  */
 export function emberReady() {
   const ember = globalThis.ember;
-  return !!(game.modules.get("ember")?.active && ember?.ready && ember.calendar?.moons
+  // Ember up to 0.6.3 sets ember.ready, 0.6.4 replaced it by campaignReady and settingReady
+  const ready = ember?.ready ?? (ember?.campaignReady || ember?.settingReady);
+  return !!(game.modules.get("ember")?.active && ready && ember.calendar?.moons
     && Object.keys(ember.calendar.moons).length);
 }
 
