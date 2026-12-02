@@ -67,6 +67,20 @@ test("moon sensitive gear is found in the hooks of active items and in the GM's 
   ]);
 });
 
+test("Crucible 0.12: affix hooks no longer name their affix, the active affixes of the item are read instead", () => {
+  stubWorld();
+  const actor = stubActor();
+  const ring = actor.items[2];
+  const affix = {id: "a1", name: "of the Tide", system: {identifier: "tideWard", isSuppressed: false}};
+  const dull = {id: "a2", name: "of Dust", system: {identifier: "tideWard", isSuppressed: true}};
+  ring.system = {identifier: "ring", affixes: {a1: affix, a2: dull}, constructor: {AFFIXABLE: true}};
+  Object.setPrototypeOf(ring.system, {constructor: {AFFIXABLE: true}});
+  actor.system.actorHooks.prepareResistances = [{item: ring, fn: () => {}}];
+  const found = moonGear(actor).find(g => g.item.id === "i3");
+  assert.equal(found?.name, "Ring (of the Tide)", "the suppressed affix is left out");
+  assert.deepEqual(found?.moons, ["moonA", "moonC"]);
+});
+
 test("a marked item which also has moon hooks lists both", () => {
   stubWorld();
   const actor = stubActor();

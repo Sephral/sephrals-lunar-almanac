@@ -56,6 +56,16 @@ export function markedMoons(item) {
  */
 
 /**
+ * The affixes of an item that take effect: Crucible registers no hooks for suppressed ones.
+ * @param {Item} item
+ * @returns {object[]}
+ */
+function activeAffixes(item) {
+  if ( !item?.system?.constructor?.AFFIXABLE ) return [];
+  return Object.values(item.system.affixes ?? {}).filter(affix => affix?.system && !affix.system.isSuppressed);
+}
+
+/**
  * The items of an actor which react to the moons.
  * @param {Actor} actor
  * @returns {MoonGear[]}
@@ -77,17 +87,22 @@ export function moonGear(actor) {
   const actorHooks = actor.system?.actorHooks;
   if ( registry && actorHooks && (typeof actorHooks === "object") ) {
     const seen = new Set();
+    const check = (item, affix) => {
+      const key = `${item.id}.${affix?.id ?? ""}`;
+      if ( seen.has(key) ) return;
+      seen.add(key);
+      const hooks = affix ? registry.affix?.[affix.system?.identifier]
+        : registry[item.type]?.[item.system?.identifier || item.id];
+      const moons = scanHooks(hooks, ids);
+      if ( moons?.length ) add(item, affix?.name ? `${item.name} (${affix.name})` : item.name, moons);
+    };
     for ( const list of Object.values(actorHooks) ) {
       if ( !Array.isArray(list) ) continue;
       for ( const {item, affix} of list ) {
         if ( !item?.id ) continue;
-        const key = `${item.id}.${affix?.id ?? ""}`;
-        if ( seen.has(key) ) continue;
-        seen.add(key);
-        const hooks = affix ? registry.affix?.[affix.system?.identifier]
-          : registry[item.type]?.[item.system?.identifier || item.id];
-        const moons = scanHooks(hooks, ids);
-        if ( moons?.length ) add(item, affix?.name ? `${item.name} (${affix.name})` : item.name, moons);
+        check(item, affix);
+        // Crucible 0.12 no longer names the affix a hook comes from: look at the active affixes of the item itself
+        if ( !affix ) for ( const own of activeAffixes(item) ) check(item, own);
       }
     }
   }
