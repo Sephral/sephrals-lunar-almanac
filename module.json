@@ -21,7 +21,7 @@
         "type": "module",
         "compatibility": {
           "minimum": "0.6.3",
-          "verified": "0.6.3"
+          "verified": "0.6.5"
         }
       }
     ]
