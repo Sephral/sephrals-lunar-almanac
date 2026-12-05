@@ -1,4 +1,4 @@
-import {MODULE_ID, TEMPLATES, TESTED_VERSIONS} from "./config.mjs";
+import {MODULE_ID, TEMPLATES, TESTED_VERSIONS, openSettings, setting} from "./config.mjs";
 import {initAlerts, onUpdateWorldTime} from "./alerts.mjs";
 import {LunarAlmanac, openAlmanac, refreshAlmanac, scheduleRefresh} from "./almanac.mjs";
 import {onGetSceneControlButtons, onRenderEmberCalendar} from "./controls.mjs";
@@ -6,6 +6,7 @@ import {registerDebug} from "./debug.mjs";
 import {adaptEmberCalendar} from "./ember-time.mjs";
 import {saveDebugFile} from "./debug-file.mjs";
 import {registerHubModule} from "./hub.mjs";
+import {registerTips} from "./tips.mjs";
 import {editItemMoons, markedMoons, moonGear, onGetHeaderControls} from "./gear.mjs";
 import {exportJournal} from "./journal.mjs";
 import {applyModuleLanguage} from "./language.mjs";
@@ -23,6 +24,13 @@ const WATCHED_SETTINGS = new Set(["ember.weather", "crucible.party", "dnd5e.prim
 
 Hooks.once("init", () => {
   registerHubModule({moduleId: MODULE_ID, tested: TESTED_VERSIONS});
+  registerTips(MODULE_ID, [
+    {key: "lookAhead", text: "SLA.Tips.lookAhead", highlight: ".sla-lookahead"},
+    {key: "openActor", text: "SLA.Tips.openActor", highlight: ".sla-hero:not([disabled])"},
+    {key: "gearMarked", text: "SLA.Tips.gearMarked", player: false},
+    {key: "journalExport", text: "SLA.Tips.journalExport", player: false, highlight: "[data-action='exportJournal']"},
+    {key: "phaseAlert", text: "SLA.Tips.phaseAlert", used: () => setting("phaseAlert") !== "peak", show: () => openSettings()}
+  ]);
   registerSettings();
   registerDebug();
   registerUsage(MODULE_ID, {

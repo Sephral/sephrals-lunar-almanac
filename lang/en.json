@@ -1,5 +1,12 @@
 {
   "SLA": {
+    "Tips": {
+      "lookAhead": "The arrows beside the date show the sky on another day. Nothing in the world changes.",
+      "openActor": "Click a hero beside their moon to open their character sheet.",
+      "gearMarked": "\"Depends on moons\" in an item's title menu makes its hero light up while one of those moons is full.",
+      "journalExport": "The book button writes the coming full moons into a journal. A second export updates the same entry.",
+      "phaseAlert": "In the settings you choose which phase changes you get a notice for, for example only full moons."
+    },
     "LANGUAGE": {
       "default": "Follow Foundry",
       "de": "Deutsch",

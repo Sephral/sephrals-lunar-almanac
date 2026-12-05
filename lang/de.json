@@ -1,5 +1,12 @@
 {
   "SLA": {
+    "Tips": {
+      "lookAhead": "Mit den Pfeilen neben dem Datum siehst du den Himmel an einem anderen Tag. An der Welt ändert sich nichts.",
+      "openActor": "Ein Klick auf einen Helden bei seinem Mond öffnet sein Charakterblatt.",
+      "gearMarked": "„Hängt von Monden ab“ im Titelmenü eines Gegenstands lässt seinen Helden leuchten, solange einer dieser Monde voll ist.",
+      "journalExport": "Der Buchknopf schreibt die kommenden Vollmonde in ein Journal. Ein zweiter Export aktualisiert denselben Eintrag.",
+      "phaseAlert": "In den Einstellungen wählst du, bei welchen Phasenwechseln du eine Meldung bekommst, etwa nur bei Vollmond."
+    },
     "LANGUAGE": {
       "default": "Wie Foundry",
       "de": "Deutsch",

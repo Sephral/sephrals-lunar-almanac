@@ -65,6 +65,10 @@ All options are in *Game Settings → Configure Settings → Sephral’s Lunar A
 | Self test | Checks the parts of Ember the almanac reads (GM) |
 | Debug file | Saves a file for bug reports, see [Debug file](#debug-file) (GM) |
 
+## Tips
+
+`Show tips (Did you know?)` shows one short tip at the top of the almanac about a feature this browser has not used yet in this world, for example looking ahead or the journal export. `Show me` points at the control or opens the place, the arrow shows the next tip, the cross hides a tip for good, `No tips` switches the line off. It is a personal setting, on by default. The state stays in the browser and nothing is sent anywhere.
+
 ## Usage statistics
 
 The module can take part in a small usage report shared by all of Sephral’s modules. Nothing is counted or sent until the GM agrees: shortly after the world starts, the active GM is asked, and the question comes back at every start until there is an answer. The answer counts for all of Sephral’s modules in the world. *Share usage statistics* in the module settings turns the report on or off at any time, and *Manage statistics* below it shows what the report contains right now.

@@ -14,6 +14,7 @@ import {
 } from "./sky.mjs";
 import {moduleLanguage} from "./language.mjs";
 import {weatherReport, windText} from "./weather.mjs";
+import {renderTip, tipUsed} from "./tips.mjs";
 import {countFeature, markUsed} from "./usage.mjs";
 
 const {ApplicationV2, HandlebarsApplicationMixin} = foundry.applications.api;
@@ -323,6 +324,7 @@ export class LunarAlmanac extends HandlebarsApplicationMixin(ApplicationV2) {
     await super._onRender(context, options);
     // A redraw which began before the last click shows the day the control was set to since
     this.#syncLookAhead();
+    renderTip(this.element.querySelector(".window-content"), MODULE_ID, {app: this});
   }
 
   /* -------------------------------------------- */
@@ -532,6 +534,7 @@ export class LunarAlmanac extends HandlebarsApplicationMixin(ApplicationV2) {
    */
   static #onOpenActor(event, target) {
     countFeature(MODULE_ID, "openActor");
+    tipUsed(MODULE_ID, "openActor");
     game.actors.get(target.closest("[data-actor-id]")?.dataset.actorId)?.sheet?.render({force: true});
   }
 
@@ -553,6 +556,7 @@ export class LunarAlmanac extends HandlebarsApplicationMixin(ApplicationV2) {
   static #onShiftDays(event, target) {
     // A preview counts once when it leaves the world time, not per click
     if ( !this.offsetDays ) countFeature(MODULE_ID, "lookAhead");
+    tipUsed(MODULE_ID, "lookAhead");
     this.shiftTo(this.offsetDays + (Number(target.dataset.days) || 0));
   }
 
