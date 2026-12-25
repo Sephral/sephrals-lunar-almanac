@@ -189,7 +189,7 @@
       },
       "controlButton": {
         "name": "Knopf in den Token-Werkzeugen",
-        "hint": "Fügt den Almanach zu den Token-Werkzeugen am linken Rand hinzu."
+        "hint": "Fügt den Almanach zu den Token-Werkzeugen am linken Rand hinzu. Bei mehreren Modulen steht er dort im Menü „Sephral’s Modulwerkzeuge“."
       }
     },
     "SELFTEST": {

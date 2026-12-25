@@ -189,7 +189,7 @@
       },
       "controlButton": {
         "name": "Button in the token controls",
-        "hint": "Adds the almanac to the token tools on the left."
+        "hint": "Adds the almanac to the token tools on the left. With several modules it is in the menu Sephral’s Module Tools there."
       }
     },
     "SELFTEST": {

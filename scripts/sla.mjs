@@ -1,11 +1,12 @@
 import {MODULE_ID, TEMPLATES, TESTED_VERSIONS, openSettings, setting} from "./config.mjs";
 import {initAlerts, onUpdateWorldTime} from "./alerts.mjs";
 import {LunarAlmanac, openAlmanac, refreshAlmanac, scheduleRefresh} from "./almanac.mjs";
-import {onGetSceneControlButtons, onRenderEmberCalendar} from "./controls.mjs";
+import {TOOL_NAME, onGetSceneControlButtons, onRenderEmberCalendar} from "./controls.mjs";
 import {registerDebug} from "./debug.mjs";
 import {adaptEmberCalendar} from "./ember-time.mjs";
 import {saveDebugFile} from "./debug-file.mjs";
 import {registerHubModule} from "./hub.mjs";
+import {registerTools} from "./menu.mjs";
 import {registerTips} from "./tips.mjs";
 import {editItemMoons, markedMoons, moonGear, onGetHeaderControls} from "./gear.mjs";
 import {exportJournal} from "./journal.mjs";
@@ -24,6 +25,7 @@ const WATCHED_SETTINGS = new Set(["ember.weather", "crucible.party", "dnd5e.prim
 
 Hooks.once("init", () => {
   registerHubModule({moduleId: MODULE_ID, tested: TESTED_VERSIONS});
+  registerTools(MODULE_ID, {tools: [{control: TOOL_NAME, category: "adventure", order: 40}]});
   registerTips(MODULE_ID, [
     {key: "lookAhead", text: "SLA.Tips.lookAhead", highlight: ".sla-lookahead"},
     {key: "openActor", text: "SLA.Tips.openActor", highlight: ".sla-hero:not([disabled])"},

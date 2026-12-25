@@ -8,7 +8,7 @@ import {openAlmanac} from "./almanac.mjs";
 import {countFeature} from "./usage.mjs";
 
 /** The name of the tool in the token controls. */
-const TOOL_NAME = "sla-almanac";
+export const TOOL_NAME = "sla-almanac";
 
 /**
  * Hook "getSceneControlButtons": add the almanac to the token controls.
